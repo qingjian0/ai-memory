@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UniversalToolRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "tool_name", "purpose", "operation", "result", "source", "created_at"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "tool_name": {"type": "string", "minLength": 1},
+    "purpose": {"type": "string"},
+    "operation": {"type": "string"},
+    "input_summary": {"type": "string"},
+    "parameters": {"type": "object"},
+    "result": {"enum": ["success", "failure", "partial", "unknown"]},
+    "result_summary": {"type": "string"},
+    "reusable_procedure": {"type": "array", "items": {"type": "string"}},
+    "error": {"type": "string"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform"],
+      "properties": {
+        "platform": {"type": "string"},
+        "conversation_id": {"type": "string"},
+        "reference": {"type": "string"}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "tags": {"type": "array", "items": {"type": "string"}}
+  }
+}
