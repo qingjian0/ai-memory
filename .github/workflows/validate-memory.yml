@@ -18,3 +18,4 @@ jobs:
       - run: python scripts/validate_memory.py
       - run: python scripts/build_context_pack.py --output /tmp/context-pack.md --max-chars 18000
       - run: test -s /tmp/context-pack.md
+      - run: python scripts/test_portability.py
