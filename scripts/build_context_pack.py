@@ -6,13 +6,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [
     "PROFILE.md",
+    "AI_INSTRUCTIONS.md",
     "CORE/USER_CONTEXT.md",
     "CORE/PREFERENCES.md",
     "CORE/PERSONAL_MEMORY.md",
     "PROJECTS/PROJECT_INDEX.md",
     "TOOLS/TOOL_INDEX.md",
+    "docs/UPDATE_PROTOCOL.md",
     "KNOWLEDGE/DECISIONS.md",
 ]
+TRUNCATION = "\n\n[Context pack truncated at configured character limit.]\n"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -22,8 +25,10 @@ def main():
     if args.max_chars < 500:
         parser.error("--max-chars must be at least 500")
 
-    sections = ["# Universal AI Memory — Context Pack",
-                "\nGenerated from canonical repository files. Preserve record IDs and provenance.\n"]
+    sections = [
+        "# Universal AI Memory — Context Pack",
+        "\nGenerated from canonical repository files. Preserve record IDs and provenance.\n",
+    ]
     used = sum(len(part) for part in sections)
     for relative in SOURCES:
         path = ROOT / relative
@@ -35,19 +40,21 @@ def main():
         section = f"\n---\n\n<!-- source: {relative} -->\n\n{body}\n"
         remaining = args.max_chars - used
         if remaining <= 0:
-            sections.append("\n[Additional files omitted due to context-pack size limit.]\n")
             break
         if len(section) > remaining:
-            clipped = section[:max(0, remaining - 100)].rsplit("\n", 1)[0]
-            sections.append(clipped + "\n\n[This and later content clipped by the context-pack size limit.]\n")
+            if remaining > len(TRUNCATION):
+                sections.append(section[:remaining - len(TRUNCATION)] + TRUNCATION)
+            else:
+                sections.append(section[:remaining])
             break
         sections.append(section)
         used += len(section)
 
+    result = "".join(sections)[:args.max_chars]
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text("".join(sections), encoding="utf-8")
-    print(f"Wrote {output} ({output.stat().st_size} bytes; limit {args.max_chars} characters)")
+    output.write_text(result, encoding="utf-8")
+    print(f"Wrote {output} ({len(result)} characters; limit {args.max_chars})")
 
 if __name__ == "__main__":
     main()
