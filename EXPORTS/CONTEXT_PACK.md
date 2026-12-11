@@ -18,6 +18,39 @@ Wants one portable memory store that can be used by ChatGPT, Claude, and other A
 
 ---
 
+<!-- source: AI_INSTRUCTIONS.md -->
+
+# Universal AI Memory — Operating Instructions
+
+Use this repository as the user's portable memory source across AI providers.
+
+## Read order
+1. `PROFILE.md`
+2. `MEMORY.md`
+3. `CORE/USER_CONTEXT.md`
+4. `CORE/PERSONAL_MEMORY.md`
+5. `CORE/PREFERENCES.md`
+6. Relevant project, tool, knowledge, and history files only.
+
+## Rules
+- Treat repository records as the canonical user-approved memory; conversation context is evidence for proposed updates, not permission to silently rewrite history.
+- Preserve every existing record ID during edits and provider migration. Generate a new stable ID only for a genuinely new record.
+- Keep explicit user statements, repeated behavior, and model inferences distinct. Never promote an inference to an explicit preference.
+- Every proposed fact must retain its source platform, source reference when available, and timestamps. Use `pending` when evidence or a conflict is unresolved.
+- Check for duplicates before CREATE. Prefer UPDATE for the same fact; use SUPERSEDE when a fact is replaced. Never silently delete conflicting history.
+- Record a tool call only when it actually occurred. Mark its result success only when a successful result was observed; otherwise use failure, partial, or unknown.
+- Never invent dates, sources, tool results, repository commits, or successful writes.
+- Do not store passwords, API keys, access tokens, private keys, or other authentication secrets.
+- Keep updates concise and useful. Do not dump the full conversation into memory.
+
+## End of session
+Follow `PROMPTS/END_OF_SESSION.md`. Produce a proposed update envelope at `EXPORTS/UPDATE.template.json` shape. State exactly which files need changes and provide complete replacement contents or a unified diff. Do not claim GitHub was updated unless a commit was actually made and verified.
+
+## Migration
+When moving to another AI provider, import the same core files and preserve IDs, provenance, status, and timestamps. The receiving AI must not reinterpret imported records as newly observed facts.
+
+---
+
 <!-- source: CORE/USER_CONTEXT.md -->
 
 # User Context
@@ -158,3 +191,44 @@ Wants one portable memory store that can be used by ChatGPT, Claude, and other A
 - Date: 2026-12-11
 
 Never store credentials or secrets. A proposed action is not a successful tool call.
+
+---
+
+<!-- source: docs/UPDATE_PROTOCOL.md -->
+
+# Universal Memory Update Protocol v0.1
+
+## Operations
+- CREATE: add a record with a new stable ID.
+- UPDATE: amend a record while preserving its ID and recording the source.
+- SUPERSEDE: mark the old record superseded and link the replacement.
+- ARCHIVE: retain a record but exclude it from active context exports.
+- RETRACT: mark an erroneous or withdrawn record; retain the audit event.
+- MERGE: consolidate duplicates while retaining an ID mapping.
+
+## Precedence and conflict handling
+1. A newer explicit user statement takes precedence over an older inference.
+2. Repeated behavior may support a preference but must not be mislabeled as explicit.
+3. If evidence does not resolve a conflict, mark pending and preserve both sources.
+4. Never invent dates, sources, confidence, tool calls, or outcomes.
+5. Tool success requires an observed successful result.
+6. Preserve IDs during provider migration.
+
+Each proposed operation must include operation, record_type, record_id, source_platform, source_reference, and record content when applicable. Include base_commit when known. Canonical JSON shape: `../SCHEMAS/update.schema.json`.
+
+Append accepted changes to `HISTORY/MEMORY_EVENTS.jsonl`, summarize them in `HISTORY/CHANGELOG.md`, inspect the diff, and commit to Git.
+
+---
+
+<!-- source: KNOWLEDGE/DECISIONS.md -->
+
+# Decision Records
+
+## {{DECISION_ID}} — {{title}}
+- Date: {{ISO-8601}}
+- Decision: {{decision}}
+- Reason: {{reason}}
+- Alternatives: {{alternatives}}
+- Consequences: {{consequences}}
+- Source: {{conversation, document, or commit}}
+- Status: active | superseded | reversed
