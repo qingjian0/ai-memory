@@ -1,0 +1,31 @@
+{
+  "protocol_version": "0.1.0",
+  "exported_by": "{{AI_PROVIDER}}",
+  "exported_at": "{{ISO_8601_TIMESTAMP}}",
+  "base_commit": "{{BASE_COMMIT_SHA_OR_OMIT}}",
+  "operations": [
+    {
+      "operation": "CREATE",
+      "record_type": "personal",
+      "record_id": "mem_{{STABLE_ID}}",
+      "source_platform": "{{PLATFORM}}",
+      "source_reference": "{{CONVERSATION_OR_SOURCE_REF}}",
+      "reason": "{{WHY_THIS_IS_DURABLE}}",
+      "record": {
+        "id": "mem_{{STABLE_ID}}",
+        "type": "personal",
+        "content": "{{FACT_OR_CONTEXT}}",
+        "source": {
+          "kind": "user_statement",
+          "platform": "{{PLATFORM}}",
+          "reference": "{{CONVERSATION_OR_SOURCE_REF}}"
+        },
+        "created_at": "{{ISO_8601_TIMESTAMP}}",
+        "updated_at": "{{ISO_8601_TIMESTAMP}}",
+        "confidence": 1,
+        "status": "active",
+        "tags": []
+      }
+    }
+  ]
+}
