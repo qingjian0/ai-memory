@@ -32,5 +32,5 @@
 ## Verified status (2026-12-11)
 - GitHub Actions run 48747719744 completed successfully: JSON Schema validation, non-empty memory-event and tool-call logs, context-pack generation, and synthetic provider-to-provider round trip.
 - The initial repository memory now contains three personal/project memory records, three explicit preferences, and one verified GitHub tool procedure.
-- A current 7,299-character context pack is published at EXPORTS/CONTEXT_PACK.md.
+- A current 11,009-character context pack, including cross-AI instructions and update protocol, is published at EXPORTS/CONTEXT_PACK.md.
 - This remains a format-level simulation, not a live ChatGPT Free or Claude Free integration test.
