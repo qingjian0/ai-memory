@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UniversalPreferenceRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "category", "preference", "evidence_type", "source", "created_at", "updated_at", "status"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "category": {"enum": ["communication", "workflow", "technical", "decision", "formatting", "research", "tools", "other"]},
+    "preference": {"type": "string", "minLength": 1},
+    "evidence_type": {"enum": ["explicit", "repeated_behavior", "inferred"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "source": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind"],
+        "properties": {
+          "kind": {"enum": ["user_statement", "conversation", "document", "model_inference"]},
+          "platform": {"type": "string"},
+          "reference": {"type": "string"}
+        }
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["active", "pending", "superseded", "archived"]},
+    "previous_preference": {"type": "string"}
+  }
+}
