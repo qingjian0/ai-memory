@@ -19,12 +19,19 @@ Designed for cross-AI migration and continuous, versioned updates. The base work
 
 ## Quick start
 
-1. Read [START_HERE.md](START_HERE.md).
+1. Read [START_HERE.md](START_HERE.md) and [AI_INSTRUCTIONS.md](AI_INSTRUCTIONS.md).
 2. Fill in [PROFILE.md](PROFILE.md) and files under [CORE](CORE/).
 3. Give the same core files to ChatGPT, Claude, or another assistant.
-4. Ask the assistant for a proposed update using [the update protocol](docs/UPDATE_PROTOCOL.md).
-5. Review the diff and commit accepted changes to GitHub.
+4. At the end of a session, use [the end-of-session prompt](PROMPTS/END_OF_SESSION.md) to generate an update proposal.
+5. Review the proposal and diff; commit accepted changes to GitHub.
 6. Export the same records when migrating to another AI.
+
+## Validation
+
+- Sample memory, preference, and tool records are checked against JSON Schema.
+- The update envelope template is schema-validated.
+- GitHub Actions runs the repository validation script on pushes to main and pull requests.
+- See [the example bundle](EXPORTS/EXAMPLE_BUNDLE.json) and [the update template](EXPORTS/UPDATE.template.json).
 
 ## Principles
 
@@ -38,4 +45,6 @@ Designed for cross-AI migration and continuous, versioned updates. The base work
 
 ## Status
 
-Repository foundation in progress. See [ROADMAP.md](ROADMAP.md) and [ACCEPTANCE.md](ACCEPTANCE.md).
+The portable format, prompts, examples, and automated schema checks are in place. Real end-to-end import/export tests with ChatGPT Free and Claude Free remain pending. No background real-time synchronization is claimed.
+
+See [ROADMAP.md](ROADMAP.md) and [ACCEPTANCE.md](ACCEPTANCE.md).
