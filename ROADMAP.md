@@ -12,12 +12,14 @@
 - [ ] Test ChatGPT Free manual import/export.
 - [ ] Test Claude Free manual import/export.
 - [ ] Verify IDs and record semantics survive a real provider migration.
-- [ ] Publish and test a compact context pack for limited upload quotas.
+- [x] Add a configurable compact context-pack generator.
+- [ ] Test generated packs with real free-account upload and paste limits.
 
 ## Phase 3 — Reliable continuous updates
 - [ ] Add duplicate detection and conflict test cases.
 - [x] Add event history and reproducible export structure.
 - [x] Add automated schema validation in GitHub Actions.
+- [x] Smoke-test compact context-pack generation in GitHub Actions.
 - [ ] Test non-empty event-history JSONL records and full update operations.
 
 ## Phase 4 — Optional automation
@@ -25,6 +27,6 @@
 - [ ] Keep the manual GitHub workflow usable without paid APIs.
 
 ## Verified status (2026-12-11)
-- GitHub Actions workflow Validate memory repository completed successfully on the initial validation commit.
-- The CI job installed jsonschema and completed scripts/validate_memory.py successfully.
-- This validates the committed sample records and update envelope template; it does not establish real ChatGPT Free or Claude Free interoperability.
+- GitHub Actions successfully ran the JSON Schema validation script.
+- GitHub Actions successfully generated a non-empty compact context pack under an 18,000-character limit.
+- These checks validate repository examples and local generation; they do not establish real ChatGPT Free or Claude Free interoperability.
