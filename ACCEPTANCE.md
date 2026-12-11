@@ -7,16 +7,17 @@
 - [x] Update envelope template validates against its JSON Schema.
 - [x] GitHub Actions runs the validation script successfully.
 - [x] Context-pack generator creates a non-empty bundle within a configured character limit.
+- [x] Synthetic export/import test preserves stable IDs, provenance, and evidence types.
 
 ## Cross-provider behavior — pending real tests
 - [ ] ChatGPT Free can use the core pack by upload or paste.
 - [ ] Claude Free can use the same core pack.
-- [ ] Both preserve stable record IDs and schema semantics.
+- [ ] Both preserve stable record IDs and schema semantics in actual sessions.
 - [ ] Both can produce a valid update proposal.
-- [ ] Export can be imported into a different AI provider.
+- [ ] Export can be imported into a different AI provider in a real session.
 
 ## Memory quality — pending expanded tests
-- [ ] Explicit preferences remain distinct from inferred preferences.
+- [ ] Explicit preferences remain distinct from inferred preferences in live updates.
 - [ ] Tool history distinguishes observed results from proposed actions.
 - [ ] Duplicate records retain source provenance.
 - [ ] Unresolved conflicts are marked pending.
