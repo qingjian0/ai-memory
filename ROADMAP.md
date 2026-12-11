@@ -13,6 +13,7 @@
 - [ ] Test Claude Free manual import/export.
 - [ ] Verify IDs and record semantics survive a real provider migration.
 - [x] Add a configurable compact context-pack generator.
+- [x] Add synthetic round-trip checks for IDs, provenance, and evidence types.
 - [ ] Test generated packs with real free-account upload and paste limits.
 
 ## Phase 3 — Reliable continuous updates
@@ -27,6 +28,6 @@
 - [ ] Keep the manual GitHub workflow usable without paid APIs.
 
 ## Verified status (2026-12-11)
-- GitHub Actions successfully ran the JSON Schema validation script.
-- GitHub Actions successfully generated a non-empty compact context pack under an 18,000-character limit.
-- These checks validate repository examples and local generation; they do not establish real ChatGPT Free or Claude Free interoperability.
+- GitHub Actions completed successfully: JSON Schema validation, context-pack generation, non-empty output check, and synthetic provider-to-provider round trip.
+- The synthetic test preserves record IDs, provenance, and explicit/inferred evidence types through JSON export/import.
+- This is a format-level simulation, not a live ChatGPT Free or Claude Free integration test.
