@@ -1,0 +1,70 @@
+{
+  "format_version": "0.1.0",
+  "description": "Synthetic example records for validating portable memory import/export.",
+  "records": {
+    "memory": [
+      {
+        "id": "mem_example_workflow_001",
+        "type": "personal",
+        "content": "The user prefers concise, structured progress reports for ongoing technical projects.",
+        "source": {
+          "kind": "user_statement",
+          "platform": "example-ai",
+          "reference": "synthetic-example"
+        },
+        "created_at": "2026-12-11T00:00:00Z",
+        "updated_at": "2026-12-11T00:00:00Z",
+        "confidence": 1,
+        "status": "active",
+        "tags": [
+          "communication",
+          "workflow"
+        ]
+      }
+    ],
+    "preferences": [
+      {
+        "id": "pref_example_git_001",
+        "category": "workflow",
+        "preference": "For GitHub work, prefer batched independent reads and writes, while preserving sequential dependencies on the same branch.",
+        "evidence_type": "explicit",
+        "confidence": 1,
+        "source": [
+          {
+            "kind": "user_statement",
+            "platform": "example-ai",
+            "reference": "synthetic-example"
+          }
+        ],
+        "created_at": "2026-12-11T00:00:00Z",
+        "updated_at": "2026-12-11T00:00:00Z",
+        "status": "active"
+      }
+    ],
+    "tools": [
+      {
+        "id": "tool_example_git_001",
+        "tool_name": "GitHub Contents API",
+        "purpose": "Create or update repository files.",
+        "operation": "create_file",
+        "input_summary": "Create a new UTF-8 text file on main.",
+        "result": "success",
+        "result_summary": "Synthetic example only; not an actual tool execution.",
+        "reusable_procedure": [
+          "Check whether the path exists.",
+          "Create the file on the intended branch.",
+          "Verify the resulting commit SHA."
+        ],
+        "source": {
+          "platform": "example-ai",
+          "reference": "synthetic-example"
+        },
+        "created_at": "2026-12-11T00:00:00Z",
+        "tags": [
+          "github",
+          "example"
+        ]
+      }
+    ]
+  }
+}
