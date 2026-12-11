@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UniversalMemoryRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "content", "source", "created_at", "updated_at", "status", "tags"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "type": {"enum": ["personal", "project", "knowledge", "episodic", "decision", "agent"]},
+    "content": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["user_statement", "conversation", "document", "tool_result", "model_inference", "external_source"]},
+        "platform": {"type": "string"},
+        "reference": {"type": "string"},
+        "excerpt": {"type": "string"}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "status": {"enum": ["active", "pending", "superseded", "archived", "retracted"]},
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "supersedes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "related_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  }
+}
