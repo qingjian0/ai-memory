@@ -5,8 +5,9 @@
 - [x] No paid API, MCP server, or backend is required for the base manual workflow.
 - [x] Sample personal memory, preference, and tool records validate against their JSON Schemas.
 - [x] Update envelope template validates against its JSON Schema.
-- [x] GitHub Actions runs the validation script successfully.
+- [x] Non-empty memory-event and tool-call JSONL files validate in GitHub Actions.
 - [x] Context-pack generator creates a non-empty bundle within a configured character limit.
+- [x] A compact context pack is published for immediate import into another AI.
 - [x] Synthetic export/import test preserves stable IDs, provenance, and evidence types.
 
 ## Cross-provider behavior — pending real tests
@@ -18,9 +19,9 @@
 
 ## Memory quality — pending expanded tests
 - [ ] Explicit preferences remain distinct from inferred preferences in live updates.
-- [ ] Tool history distinguishes observed results from proposed actions.
+- [ ] Tool history distinguishes observed results from proposed actions in live use.
 - [ ] Duplicate records retain source provenance.
 - [ ] Unresolved conflicts are marked pending.
-- [ ] Non-empty event history validates and can be replayed without changing record IDs.
+- [ ] Event replay, duplicate handling, conflict resolution, and the full update lifecycle pass tests.
 
 Do not mark provider interoperability complete until actual import/export tests have been performed on those providers.
