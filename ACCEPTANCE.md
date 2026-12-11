@@ -6,6 +6,7 @@
 - [x] Sample personal memory, preference, and tool records validate against their JSON Schemas.
 - [x] Update envelope template validates against its JSON Schema.
 - [x] GitHub Actions runs the validation script successfully.
+- [x] Context-pack generator creates a non-empty bundle within a configured character limit.
 
 ## Cross-provider behavior — pending real tests
 - [ ] ChatGPT Free can use the core pack by upload or paste.
