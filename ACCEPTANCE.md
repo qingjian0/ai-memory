@@ -1,0 +1,12 @@
+# Acceptance Checklist
+- [ ] ChatGPT Free can use the core pack by upload or paste.
+- [ ] Claude Free can use the same core pack.
+- [ ] Both preserve stable record IDs and schema semantics.
+- [ ] Both can produce a valid update proposal.
+- [ ] Explicit preferences remain distinct from inferred preferences.
+- [ ] Tool history distinguishes observed results from proposed actions.
+- [ ] Duplicate records retain source provenance.
+- [ ] Unresolved conflicts are marked pending.
+- [ ] Export can be imported into a different AI provider.
+- [ ] GitHub commits provide traceable history and rollback.
+- [ ] No paid API, MCP server, or backend is required for the base workflow.
