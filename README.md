@@ -30,7 +30,7 @@ Designed for cross-AI migration and continuous, versioned updates. The base work
 
 - Sample memory, preference, and tool records are checked against JSON Schema.
 - The update envelope template is schema-validated.
-- GitHub Actions validates records and smoke-tests the compact context pack generator on pushes to main and pull requests.
+- GitHub Actions validates records, smoke-tests context-pack generation, and runs a synthetic provider-to-provider round-trip test.
 - See [the example bundle](EXPORTS/EXAMPLE_BUNDLE.json) and [the update template](EXPORTS/UPDATE.template.json).
 
 ## Principles
@@ -45,6 +45,6 @@ Designed for cross-AI migration and continuous, versioned updates. The base work
 
 ## Status
 
-The portable format, prompts, examples, context-pack generator, and automated checks are in place. Real end-to-end import/export tests with ChatGPT Free and Claude Free remain pending. No background real-time synchronization is claimed.
+The portable format, prompts, examples, context-pack generator, and automated checks are in place. Synthetic migration tests pass. Real end-to-end import/export tests with ChatGPT Free and Claude Free remain pending. No background real-time synchronization is claimed.
 
 See [ROADMAP.md](ROADMAP.md) and [ACCEPTANCE.md](ACCEPTANCE.md).
